@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a070c">
+<title>Sin Piedad</title>
+<link rel="icon" href="/icono.png">
+<link rel="preload" href="/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/jugador.css">
+</head>
+<body data-estado="cargando">
+<div id="pelea" class="pelea" aria-hidden="true"></div>
+<canvas id="chispas" aria-hidden="true"></canvas>
+
+<main id="entrada" class="entrada" hidden>
+  <h1><img src="/logo.webp" alt="Sin Piedad" width="1200" height="620"></h1>
+  <form id="formulario" class="afiche">
+    <label for="nombre">¿Cómo te anuncian?</label>
+    <input id="nombre" name="nombre" maxlength="16" autocomplete="name" autocapitalize="words" enterkeyhint="go" placeholder="Tu nombre" required>
+    <button class="boton grande">Subir al ring</button>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+</main>
+
+<header id="cabeza" class="cabeza" hidden>
+  <span class="donde"><strong id="titulo"></strong><span id="pie"></span></span>
+  <button id="animar" class="llave animar" type="button" aria-expanded="false" aria-controls="bulla" hidden>Animar</button>
+  <button id="ayuda" class="llave" type="button">Cartas</button>
+  <button id="sonido" class="llave" type="button">Sonido</button>
+</header>
+
+<main id="espera" class="espera" hidden>
+  <section id="hoja" class="afiche hoja" aria-live="polite"></section>
+</main>
+
+<main id="juego" class="juego" hidden>
+  <div id="mando" class="mando">
+    <p id="estado" class="dice" role="status"></p>
+    <div id="acciones" class="acciones"></div>
+  </div>
+  <div id="mano" class="mano" role="group" aria-label="Tus cartas"></div>
+  <div id="peligro" class="peligro" aria-hidden="true"><i></i><span></span></div>
+</main>
+
+<section id="bulla" class="afiche bulla" aria-label="Animar" hidden>
+  <div id="emojis" class="emojis"></div>
+  <div id="frases" class="frases"></div>
+  <div id="objetos" class="objetos"></div>
+</section>
+
+<div id="colores" class="colores" role="dialog" aria-modal="true" aria-labelledby="t-colores" hidden>
+  <h2 id="t-colores">Escoge el color</h2>
+  <div class="gajos">
+    <button type="button" data-color="rojo">Rojo</button><button type="button" data-color="amarillo">Amarillo</button>
+    <button type="button" data-color="azul">Azul</button><button type="button" data-color="verde">Verde</button>
+  </div>
+  <button type="button" class="boton" id="sin-color">Mejor otra carta</button>
+</div>
+
+<dialog id="reglas" class="afiche reglas"><h2 class="franja">Qué hace cada carta</h2><div id="lista-reglas" class="lista-reglas"></div><form method="dialog"><button class="boton grande">Entendido</button></form></dialog>
+<p id="aviso" class="corte aviso" role="alert" hidden></p>
+<p id="corte" class="corte" role="status" hidden>Se perdió la conexión. Reintentando…</p>
+<script type="module" src="/jugador.js"></script>
+</body>
+</html>

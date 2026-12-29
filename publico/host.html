@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sin Piedad: host</title>
+<link rel="icon" href="/icono.png">
+<link rel="preload" href="/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/host.css">
+</head>
+<body data-estado="cargando">
+<div id="pelea" class="pelea" aria-hidden="true"></div>
+<canvas id="chispas" aria-hidden="true"></canvas>
+
+<header class="cabeza">
+  <h1><img src="/logo.webp" alt="Sin Piedad" width="1200" height="620"></h1>
+  <p id="momento"></p>
+  <nav class="ajustes" aria-label="Ajustes">
+    <button class="llave" data-ajuste="efectos">Efectos</button>
+    <button class="llave" data-ajuste="voz">Narrador</button>
+    <button class="llave" data-ajuste="musica">Música</button>
+    <button class="llave suelta" id="pantalla">Pantalla completa</button>
+    <button class="llave suelta" id="pausar" hidden>Pausar</button>
+    <button class="llave suelta" id="a-sala" hidden>Volver a la sala</button>
+    <button class="llave suelta" id="reiniciar">Reiniciar todo</button>
+  </nav>
+</header>
+
+<main id="sala" class="sala" hidden>
+  <section class="afiche invita" aria-labelledby="t-invita">
+    <h2 id="t-invita" class="franja">Súbete al ring</h2>
+    <img id="qr" alt="Código QR para entrar al juego">
+    <p class="direccion" id="direccion"></p>
+    <div class="redes" id="redes" role="group" aria-label="Red por la que entran"></div>
+    <button class="boton" id="copiar" type="button">Copiar enlaces para el chat</button>
+    <p class="ayuda" id="ayuda-red"></p>
+  </section>
+  <section class="afiche gente" aria-labelledby="t-gente">
+    <div class="franja titulo"><h2 id="t-gente"></h2><button class="boton chico" id="casa" type="button">Sumar uno de la casa</button></div>
+    <ul id="gente"></ul>
+    <p id="pozo" class="pozo" hidden></p>
+    <div class="campos">
+      <div class="campo"><span id="l-meta">Se juega</span><div class="opciones" role="radiogroup" aria-labelledby="l-meta" id="meta"></div></div>
+      <div class="campo"><span id="l-tiempo">Tiempo por turno</span><div class="opciones" role="radiogroup" aria-labelledby="l-tiempo" id="tiempo"></div></div>
+      <div class="campo"><label for="valor">Inscripción</label><input id="valor" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Sin dinero"></div>
+      <p id="plan" class="plan"></p>
+      <button id="empezar" class="boton grande"></button>
+    </div>
+  </section>
+</main>
+
+<main id="mano" class="ronda" hidden>
+  <p id="cartel" class="cartel" role="status"></p>
+  <p id="en-pausa" class="en-pausa" hidden>En pausa</p>
+</main>
+
+<main id="cierre" class="cierre" hidden>
+  <section class="afiche cuentas" aria-labelledby="t-cierre">
+    <h2 id="t-cierre" class="franja"></h2>
+    <ol id="tabla"></ol>
+    <button id="seguir" class="boton grande"></button>
+  </section>
+</main>
+
+<main id="podio" class="podio" hidden>
+  <div class="campeon"><img src="/ring/cinturon.webp" alt="" width="1100" height="550"><h2 id="t-podio"></h2><p id="p-podio"></p></div>
+  <section class="afiche cuentas" aria-labelledby="t-final"><h3 id="t-final" class="franja">Así terminó la pelea</h3><ol id="final"></ol></section>
+  <section class="afiche historia" aria-labelledby="t-historia"><h3 id="t-historia" class="franja">Cinturones de hoy</h3><ol id="historia"></ol></section>
+  <button id="otra" class="boton grande">Pedir la revancha</button>
+</main>
+
+<dialog id="dialogo" class="afiche"><form method="dialog" id="dialogo-cuerpo"></form></dialog>
+<p id="banda" class="corte" role="alert" hidden></p>
+<p id="corte" class="corte" role="status" hidden>Se perdió la conexión con el juego. Reintentando…</p>
+<script type="module" src="/host.js"></script>
+</body>
+</html>
