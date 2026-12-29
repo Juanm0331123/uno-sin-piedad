@@ -2,6 +2,8 @@ import { ordenar } from '/cartas.js';
 import { azar, el, imagenCarta } from '/comun.js';
 
 // La mano de quien juega. Se toca una carta y sale; si el dedo se desliza, cambia de carta; si baja y se sale, no pasa nada.
+// Con el dedo quieto encima se lee qué hace, y al soltarla no se juega.
+const LEER = 600;
 export class Mano {
   constructor(raiz, { alJugar = () => {}, alAlzar = () => {} } = {}) {
     Object.assign(this, { raiz, alJugar, alAlzar, cartas: [], naipes: new Map(), sirven: null, alzada: null });
@@ -18,7 +20,8 @@ export class Mano {
       this.dedo = undefined;
       const id = this.alzada;
       if (ev.pointerType !== 'mouse') this.alzar(null);
-      if (id) this.soltar(id);
+      const leia = ev.pointerType !== 'mouse' && ev.clientY >= this.techo && performance.now() - this.desde > LEER;
+      if (id && !leia) this.soltar(id);
     });
     raiz.addEventListener('pointercancel', () => { this.dedo = undefined; this.alzar(null); });
     raiz.addEventListener('pointerleave', () => { if (this.dedo === undefined) this.alzar(null); });
@@ -86,10 +89,17 @@ export class Mano {
     return mejor;
   }
 
+  // Lo que ocupa una carta ya levantada, para poner la guía encima.
+  cajaDe(id) {
+    const l = this.lugares.get(id), c = this.raiz.getBoundingClientRect();
+    return { x: c.left + l.x, arriba: c.top + l.y - Math.max(l.ancho * .42, 30) - l.ancho * .93 };
+  }
+
   alzar(id) {
     if (id === this.alzada) return;
     const antes = this.alzada;
     this.alzada = id;
+    if (id) this.desde = performance.now();
     for (const x of [antes, id]) { const n = this.naipes.get(x); if (n && this.lugares.has(x)) { n.classList.toggle('alzada', x === id); this.situar(n, x); } }
     this.alAlzar(id);
   }
@@ -128,7 +138,7 @@ export class Mano {
     this.recien = new Set(van.filter((id) => !this.naipes.has(id)));
     const recien = [...this.recien].map((id) => this.crear(id));
     this.cartas = van;
-    if (this.alzada && !nuevas.has(this.alzada)) this.alzada = null;
+    if (this.alzada && !nuevas.has(this.alzada)) this.alzar(null);
     for (const n of this.naipes.values()) n.classList.remove('oculta');
     this.acomodar();
     for (const n of recien) n.firstElementChild.animate([{ opacity: 0, transform: 'translateY(-40px) scale(1.1)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
@@ -142,7 +152,7 @@ export class Mano {
     const r = this.afuera(l, this.raiz.getBoundingClientRect());
     n.remove();
     this.naipes.delete(id);
-    if (this.alzada === id) this.alzada = null;
+    if (this.alzada === id) this.alzar(null);
     this.cartas = this.cartas.filter((c) => c !== id);
     this.acomodar();
     return r;
@@ -163,7 +173,7 @@ export class Mano {
     const van = [...this.naipes.values()];
     this.naipes.clear();
     this.cartas = [];
-    this.alzada = null;
+    this.alzar(null);
     this.lugares = new Map();
     setTimeout(() => van.forEach((n) => n.remove()), 300);
   }

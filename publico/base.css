@@ -181,3 +181,14 @@ button.esquina { pointer-events: none; }
   .flota { animation: none; }
   .sello.va { animation: none; opacity: 1; transform: translate(-50%, -50%) rotate(-7deg); }
 }
+
+/* Qué hace la carta que se está mirando */
+.guia { position: fixed; left: 0; top: 0; z-index: 11; display: grid; gap: .22rem; width: max-content; max-width: min(19rem, calc(100vw - 16px)); padding: .6rem .85rem .7rem; border: .17rem solid var(--tinta); border-top-width: .55rem; border-radius: .7rem; background: var(--papel); color: var(--tinta); box-shadow: 0 .3rem 0 var(--tinta), 0 1rem 1.8rem rgb(0 0 0 / .55); line-height: 1.32; pointer-events: none; }
+.guia[hidden] { display: none; }
+.guia b { font-weight: 900; font-stretch: 82%; font-size: 1.25rem; line-height: 1.1; }
+.guia span { font-weight: 600; font-size: 1rem; }
+.guia small { color: var(--tenue); font-weight: 700; font-size: .86rem; }
+.guia[data-color=rojo] { border-top-color: var(--rojo); }
+.guia[data-color=amarillo] { border-top-color: var(--amarillo); }
+.guia[data-color=verde] { border-top-color: var(--verde); }
+.guia[data-color=azul] { border-top-color: var(--azul); }

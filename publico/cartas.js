@@ -65,3 +65,28 @@ const ORDEN = ['numero', ...Object.keys(ACCIONES), ...Object.keys(COMODINES)];
 const peso = (id) => { const c = leer(id); return (c.comodin ? 9 : COLORES.indexOf(c.color)) * 1000 + ORDEN.indexOf(c.tipo) * 20 + (c.numero ?? 0); };
 export const ordenar = (mano) => [...mano].sort((a, b) => peso(a) - peso(b) || a.localeCompare(b));
 export const puntosDe = (mano) => mano.reduce((s, id) => s + leer(id).puntos, 0);
+
+// Qué hace cada carta, en una frase, y sobre qué se puede jugar.
+const PLURAL = { rojo: 'rojas', amarillo: 'amarillas', verde: 'verdes', azul: 'azules' };
+export function explica(id, { dos = false } = {}) {
+  const c = leer(id), toma = `El siguiente toma ${c.mas} y pierde el turno, salvo que apile ${c.mas === 10 ? 'otro +10' : `un +${c.mas} o más`}.`;
+  if (c.tipo === 'numero') {
+    const va = `Va sobre ${c.color} o sobre otro ${c.numero}.`;
+    if (c.numero === 7) return { titulo: 'El 7: cambias tu mano', texto: 'Le entregas tus cartas a quien tú escojas y te quedas con las de esa persona. Es obligatorio.', va };
+    if (c.numero === 0) return { titulo: 'El 0: rotan las manos', texto: dos ? 'Cambian de mano entre los dos.' : 'Todos le pasan su mano al vecino, en el sentido de las flechas. Aquí no se escoge.', va };
+    return { titulo: `Un ${c.numero}`, texto: 'Es un número: no tiene efecto.', va };
+  }
+  const [titulo, texto] = {
+    salta: ['Salta', dos ? 'La otra persona pierde el turno: juegas otra vez.' : 'El siguiente pierde el turno.'],
+    reversa: ['Reversa', dos ? 'Entre dos, juegas otra vez.' : 'El juego se devuelve: cambia el sentido.'],
+    mas2: ['Toma 2', toma],
+    mas4: ['Toma 4', toma],
+    tira: ['Tira un color', `Botas de una vez todas tus cartas ${PLURAL[c.color]}.`],
+    todos: ['Salta a todos', 'Nadie más juega: repites turno.'],
+    reversa4: ['Reversa y toma 4', dos ? 'Escoges el color y el +4 te cae a ti: responde con un +4 o más.' : 'Escoges el color, cambia el sentido y le caen 4 a quien venía detrás de ti, salvo que apile un +4 o más.'],
+    mas6: ['Toma 6', `Escoges el color. ${toma}`],
+    mas10: ['Toma 10', `Escoges el color. ${toma}`],
+    ruleta: ['Ruleta de color', 'El siguiente escoge un color y destapa cartas hasta que salga. Se queda con todas y pierde el turno.'],
+  }[c.tipo];
+  return { titulo, texto, va: c.comodin ? 'Es negra: va sobre cualquier color.' : `Va sobre ${c.color} o sobre otra igual.` };
+}
