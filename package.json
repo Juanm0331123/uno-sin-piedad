@@ -1,0 +1,16 @@
+{
+  "name": "uno-sin-piedad",
+  "version": "1.0.0",
+  "description": "El juego de cartas sin piedad para la red de la casa o la oficina: castigos que se apilan, ruleta de color y nocaut con 25 cartas, en un ring en 3D",
+  "author": "Juan Miguel León Gómez",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node servidor.js --abrir",
+    "test": "node --test"
+  }
+}
