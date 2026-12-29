@@ -1,6 +1,7 @@
 import { $, $$, avisador, dinero, el, elegir, imagenCarta, opciones, pedir, plural, poner } from '/comun.js';
 import { leer } from '/cartas.js';
 import { Chispas } from '/chispas.js';
+import { Guia } from '/guia.js';
 import { NOMBRE, Pelea } from '/pelea.js';
 import { FRASES } from '/ritmo.js';
 import { Sonido } from '/sonido.js';
@@ -32,6 +33,8 @@ $('#pantalla').addEventListener('click', () => (document.fullscreenElement ? doc
 // -- La pelea ----------------------------------------------------------------------
 
 const pelea = new Pelea({ raiz: $('#pelea'), chispas, sonido, todos: true, alCambiar: (m) => { if (m) { contar(m); $('#en-pausa').hidden = !m.pausada; $('#pausar').textContent = m.pausada ? 'Seguir' : 'Pausar'; } } });
+
+new Guia({ dos: () => pelea.sonDos() }).mirarMesa(pelea);
 
 // Un renglón que dice qué está pasando, para quien llega tarde a mirar.
 function contar(m) {

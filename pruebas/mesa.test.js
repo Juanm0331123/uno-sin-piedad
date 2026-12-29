@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ErrorDeJuego, Mesa, cajasPara } from '../mesa.js';
-import { COLORES, leer, mazo, sirve } from '../publico/cartas.js';
+import { COLORES, explica, leer, mazo, sirve } from '../publico/cartas.js';
 
 const falla = (hacer, texto) => assert.throws(hacer, (e) => e instanceof ErrorDeJuego && texto.test(e.message));
 let copia = 100;
@@ -319,4 +319,15 @@ test('trescientas manos completas entre los de la casa: ninguna se traba ni pier
   }
   assert.ok(nocauts > 100);
   console.log(`# ${Math.round(jugadas / 300)} turnos por mano y ${(nocauts / 300).toFixed(1)} nocauts`);
+});
+
+test('la guía explica las 168 cartas, y el 7 y el 0 no se confunden', () => {
+  for (const id of mazo()) for (const dos of [false, true]) {
+    const { titulo, texto, va } = explica(id, { dos });
+    assert.ok(titulo && texto && va, id);
+    assert.doesNotMatch(titulo + texto + va, /undefined|null/, id);
+    if (leer(id).mas && !(dos && leer(id).tipo === 'reversa4')) assert.match(texto, new RegExp(`${leer(id).mas}`), id);
+  }
+  assert.match(explica('rojo-7.0').texto, /a quien tú escojas/);
+  assert.match(explica('azul-0.0').texto, /al vecino/);
 });

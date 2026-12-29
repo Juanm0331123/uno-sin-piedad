@@ -98,6 +98,12 @@ export class Pelea {
     this.alMedir?.();
   }
 
+  sonDos() { return (this.ultima?.jugadores.filter((j) => !j.fuera).length ?? 0) === 2; }
+  // Dónde se ve en la pantalla la última carta jugada.
+  cajaTope() {
+    const [x, y] = this.tope, w = this.ring.carta * .55, a = this.ring.ve(x - w, y + w * 1.5), b = this.ring.ve(x + w, y - w * 1.5);
+    return { x: (a.x + b.x) / 2, izquierda: Math.min(a.x, b.x), derecha: Math.max(a.x, b.x), arriba: Math.min(a.y, b.y), abajo: Math.max(a.y, b.y) };
+  }
   ubicarLetrero() { const t = this.ring.ve(this.tope[0], this.tope[1] - this.ring.carta * .98); this.letrero.style.transform = `translate(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px) translate(-50%, 0)`; }
   // En 3D la cámara se mueve: las placas siguen a sus dueños en cada cuadro.
   seguir() {

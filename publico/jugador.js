@@ -1,6 +1,7 @@
 import { $, $$, avisador, dinero, el, imagenCarta, lista, pedir, plural, poner, tablaAyuda } from '/comun.js';
 import { leer } from '/cartas.js';
 import { Chispas } from '/chispas.js';
+import { Guia } from '/guia.js';
 import { Mano } from '/mano.js';
 import { NOMBRE, Pelea } from '/pelea.js';
 import { EMOJIS, FRASES, GRACIA_UNO, OBJETOS } from '/ritmo.js';
@@ -78,7 +79,7 @@ $('#ayuda').addEventListener('click', () => $('#reglas').showModal());
 
 // -- La mano y el ring ----------------------------------------------------------------
 
-const mano = new Mano($('#mano'), { alJugar: (id, no) => (no ? noSirve(id) : jugar(id)), alAlzar: (id) => { if (id) sonido.suena('toque'); } });
+const mano = new Mano($('#mano'), { alJugar: (id, no) => (no ? noSirve(id) : jugar(id)), alAlzar: (id) => { if (id) sonido.suena('toque'); explicar(id); } });
 const pelea = new Pelea({
   raiz: $('#pelea'), chispas, sonido, mano,
   yo: () => (soyDeLaMesa() ? e.yo.id : null),
@@ -86,6 +87,16 @@ const pelea = new Pelea({
   alContar: (id, c, fuera) => { if (id === e?.yo.id) pintarPeligro(c, fuera); },
   alCambiar: () => pintarTurno(),
 });
+const guia = new Guia({ dos: () => pelea.sonDos() });
+guia.mirarMesa(pelea);
+// Con el dedo, la guía se queda un momento después de soltar la carta.
+function explicar(id) {
+  if (!id) return guia.quitar(conDedo ? 3500 : 0);
+  const no = miTurno && mano.sirven && !mano.sirven.has(id);
+  return guia.mostrar(id, mano.cajaDe(id), no ? `Ahora no sirve. ${porQueNo()}` : '');
+}
+let conDedo = false;
+addEventListener('pointerdown', (ev) => { conDedo = ev.pointerType !== 'mouse'; }, true);
 const soyDeLaMesa = () => Boolean(e && pelea?.ultima?.jugadores.some((j) => j.id === e.yo.id));
 
 function noSirve(id) {
@@ -93,15 +104,20 @@ function noSirve(id) {
   vibrar(30);
   const m = pelea.ultima, y = m?.yo;
   if (!m || m.turno !== e.yo.id || !pelea.quieta) return avisar(m?.turno && m.turno !== e.yo.id ? `Le toca a ${pelea.nombre(m.turno)}.` : 'Espera un segundo.');
-  if (y.forzada) return avisar('Tienes que jugar la carta que acabas de tomar.');
-  if (m.castigo) return avisar(`Para apilar necesitas una de +${m.castigo.valor} o más.`);
+  return avisar(porQueNo());
+}
+function porQueNo() {
+  const m = pelea.ultima;
+  if (m.yo.forzada) return 'Tienes que jugar la carta que acabas de tomar.';
+  if (m.castigo) return `Para apilar necesitas una de +${m.castigo.valor} o más.`;
   const c = leer(m.tiradas.at(-1));
-  return avisar(`Tiene que ser ${NOMBRE[m.color].toLowerCase()}${c.numero != null ? `, un ${c.numero}` : c.comodin ? '' : ' o la misma acción'}, o una carta negra.`);
+  return `Tiene que ser ${NOMBRE[m.color].toLowerCase()}${c.numero != null ? `, un ${c.numero}` : c.comodin ? '' : ' o la misma acción'}, o una carta negra.`;
 }
 
 async function enviar(nombre, datos) {
   if (enviando) return;
   enviando = true;
+  guia.quitar();
   mano.permitir(null);
   const listo = await intentar(nombre, datos);
   enviando = false;
@@ -127,6 +143,7 @@ function colorComun(id) {
 }
 
 function pedirColor(hacer, conSalida) {
+  guia.quitar();
   $('#colores').hidden = false;
   $('#sin-color').hidden = !conSalida;
   $('#t-colores').textContent = conSalida ? 'Escoge el color' : 'La ruleta: escoge un color';

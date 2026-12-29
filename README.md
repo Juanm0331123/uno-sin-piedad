@@ -133,7 +133,8 @@ tailscale funnel reset
 2. El host escoge si es una sola mano o a puntos, y el tiempo por turno. Si quieren bolsa, escribe la **inscripción** y marca quién pagó.
 3. El host presiona **Que suene la campana**.
 4. En tu turno se iluminan las cartas que sirven: toca una y sale al ring. Si no tienes con qué, toca **Tomar**.
-5. Cuando te quede una sola, toca **¡Uno!** antes de que te pillen.
+5. ¿No sabes qué hace una carta? Pasa el mouse por encima, o déjala presionada en el celular. También funciona con la última que jugaron.
+6. Cuando te quede una sola, toca **¡Uno!** antes de que te pillen.
 
 <p align="center"><img src="docs/celular.webp" alt="Tu turno, un castigo acumulado, la rueda de colores y la tribuna en el celular" width="860"></p>
 
@@ -182,6 +183,7 @@ Si tu computador necesita pasos propios de red, ponlos en `red.local.sh`: `inici
 | `publico/ring/hondo.js` | El ring en 3D: cámara, cartas en el aire y ajuste de detalle |
 | `publico/ring/arena.js`, `guantes.js`, `naipes.js`, `cartel.js` | Lona, luces y público; guantes; cartas; letras y cinturón |
 | `publico/ring/plano.js`, `publico/camara.js` | El mismo ring en imagen, para equipos sin aceleración de video |
+| `publico/guia.js` | El letrero que explica cada carta |
 | `publico/mano.js`, `publico/chispas.js` | Tus cartas; chispas, humo, fuego y papelillo |
 | `publico/host.*`, `publico/jugador.*` | Pantallas del host y de cada persona |
 | `publico/sonido.js`, `publico/voz/` | Efectos y música generados en el navegador; voz del narrador |
